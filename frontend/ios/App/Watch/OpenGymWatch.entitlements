@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Personal free-Apple-ID build: HealthKit and App Groups removed. Watch stays out of the default project. -->
 <plist version="1.0">
-<dict>
-	<key>com.apple.developer.healthkit</key>
-	<true/>
-	<key>com.apple.developer.healthkit.access</key>
-	<array/>
-	<key>com.apple.security.application-groups</key>
-	<array>
-		<string>group.ch.opengym.app</string>
-	</array>
-</dict>
+<dict/>
 </plist>

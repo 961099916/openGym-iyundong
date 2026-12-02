@@ -23,7 +23,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>ch.opengym.app.widgets</string>
+			<string>com.zhangjiahao.opengym.widgets</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>opengym</string>
@@ -33,7 +33,7 @@
 		     (GarminLink.swift, docs/GARMIN.md). -->
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>ch.opengym.app.garmin</string>
+			<string>com.zhangjiahao.opengym.garmin</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>opengym-ciq</string>
@@ -107,15 +107,10 @@
 	<string>Used to save the pictures you make in openGym, like your workout card or a progress comparison, to Photos. openGym can only add pictures, never see your library.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Used to record the sound of a video you take of an exercise you add yourself or of a set you film, and the voice clips you record for the rest timer.</string>
-	<key>BAAppGroupID</key>
-	<string>group.ch.opengym.app</string>
-	<key>BAHasManagedAssetPacks</key>
-	<true/>
-	<key>BAUsesAppleHosting</key>
-	<true/>
+	<!-- Background Assets (Apple-hosted animation packs) need App Groups; omitted for free Personal Team signing. -->
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>ch.opengym.app.nudge-check</string>
+		<string>com.zhangjiahao.opengym.nudge-check</string>
 	</array>
 	<!-- processing: as in Apple's iPhone workout sample ("Building a workout app for iPhone and
 	     iPad", WWDC25 322) for the iPhone's own workout session (#818, AirPods heart rate, iOS 26).

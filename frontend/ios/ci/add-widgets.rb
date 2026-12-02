@@ -8,13 +8,13 @@
 #
 #   ruby frontend/ios/ci/add-widgets.rb
 #
-# App Store Connect needs, before a signed build: the bundle id ch.opengym.app.widgets with the
-# App Group group.ch.opengym.app, and an App Store provisioning profile for it, which the release
-# script signs the extension with (scripts/ios/finish-ipa.sh, WIDGETS_PROFILE).
+# Personal free-Apple-ID branch: do NOT run this for device installs with a free Personal Team
+# (App Groups / extension signing block free accounts). Default Xcode project is App-only.
+# Paid App Store builds still need a widgets id + App Group + WIDGETS_PROFILE (finish-ipa.sh).
 require 'xcodeproj'
 
 NAME = 'OpenGymWidgets'
-BUNDLE_ID = 'ch.opengym.app.widgets'
+BUNDLE_ID = 'com.zhangjiahao.opengym.widgets'
 SHARED = %w[WorkoutActivity.swift WidgetViews.swift].freeze
 
 dir = File.expand_path('../App', __dir__)

@@ -7,13 +7,13 @@
 #
 #   ruby frontend/ios/ci/add-asset-downloader.rb
 #
-# App Store Connect needs, before a signed build: the App Group group.ch.opengym.app on both
-# bundle ids, the extension's bundle id ch.opengym.app.AnimationPacksDownloader, and an App Store
-# provisioning profile for each (docs/MOBILE.md, "Animation packs").
+# Personal free-Apple-ID branch: do NOT run this for free Personal Team device installs
+# (App Groups / ExtensionKit block free accounts). Default project is App-only.
+# Paid App Store builds still need the downloader id + App Group (docs/MOBILE.md).
 require 'xcodeproj'
 
 NAME = 'AnimationPacksDownloader'
-BUNDLE_ID = 'ch.opengym.app.AnimationPacksDownloader'
+BUNDLE_ID = 'com.zhangjiahao.opengym.AnimationPacksDownloader'
 
 dir = File.expand_path('../App', __dir__)
 proj = Xcodeproj::Project.open(File.join(dir, 'App.xcodeproj'))
