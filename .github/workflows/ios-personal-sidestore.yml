@@ -1,7 +1,10 @@
-# Unsigned Capacitor iOS IPA for SideStore / AltStore re-signing (private personal fork).
+# Unsigned Capacitor iOS IPA for SideStore / AltStore re-signing (personal fork).
 # Does NOT use the owner's Apple ID or a free Personal Team on the runner — signing is
 # disabled (CODE_SIGNING_ALLOWED=NO). SideStore re-signs on the device. See
 # frontend/ios/PERSONAL_SIGNING.md and frontend/ios/SIDESTORE.md.
+#
+# After each successful build this workflow also refreshes the public
+# `sidestore-latest` GitHub Release so the IPA has a login-free browser_download_url.
 name: iOS personal SideStore IPA
 
 on:
@@ -14,7 +17,7 @@ on:
       - '.github/workflows/ios-personal-sidestore.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ios-personal-sidestore-${{ github.ref }}
@@ -53,9 +56,10 @@ jobs:
             echo "### Unsigned SideStore IPA"
             echo
             echo "- Artifact: \`openGym-personal-sidestore-ipa\` → \`openGym-personal-unsigned.ipa\`"
+            echo "- Release: \`sidestore-latest\` (login-free download)"
             echo "- Bundle ID: \`com.zhangjiahao.opengym\`"
             echo "- Signing: none on CI (\`CODE_SIGNING_ALLOWED=NO\`); SideStore re-signs with your free Apple ID"
-            echo "- Import: download the artifact → SideStore → My Apps → + (see \`frontend/ios/SIDESTORE.md\`)"
+            echo "- Import: download the release asset → SideStore → My Apps → + (see \`frontend/ios/SIDESTORE.md\`)"
             ls -la dist/ios-personal/openGym-personal-unsigned.ipa
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -65,3 +69,35 @@ jobs:
           path: dist/ios-personal/openGym-personal-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish sidestore-latest Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          IPA=dist/ios-personal/openGym-personal-unsigned.ipa
+          TAG=sidestore-latest
+          NOTES="$(cat <<'EOF'
+          Unsigned Capacitor iOS IPA for SideStore / AltStore re-signing.
+
+          - File: `openGym-personal-unsigned.ipa`
+          - Bundle ID: `com.zhangjiahao.opengym`
+          - Signing: none on CI (`CODE_SIGNING_ALLOWED=NO`); SideStore re-signs with your free Apple ID
+          - Import: SideStore → My Apps → + (see `frontend/ios/SIDESTORE.md`)
+
+          This release tag is updated in place when a new personal SideStore build is published.
+          EOF
+          )"
+          # Strip accidental leading indent from the YAML block.
+          NOTES="$(printf '%s\n' "$NOTES" | sed -e 's/^[[:space:]]*//')"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA" --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" "$IPA" --title "SideStore unsigned IPA (latest)" --notes "$NOTES"
+          fi
+          {
+            echo
+            echo "- Release page: https://github.com/${{ github.repository }}/releases/tag/${TAG}"
+            gh release view "$TAG" --json assets --jq '.assets[] | select(.name=="openGym-personal-unsigned.ipa") | "- browser_download_url: \(.url)"'
+          } >> "$GITHUB_STEP_SUMMARY"
