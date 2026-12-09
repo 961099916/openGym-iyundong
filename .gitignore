@@ -6,8 +6,18 @@ media/gif/
 # Runtime data — users, passkeys, per-user state, session secret
 data/
 
-# Local config
+# Local config / secrets / signing material
 .env
+.env.*
+!.env.example
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.cer
+*.cert
+*.csr
+AuthKey_*.p8
 
 # Build output / deps
 frontend/dist/
@@ -18,6 +28,9 @@ node_modules
 .claude/
 .agents/
 .superpowers/
+
+# Local scratch / rebrand screenshots (optional proofs stay on disk only)
+/tmp/
 
 # Nix build result symlinks
 result
@@ -52,7 +65,10 @@ frontend/pdf-samples/
 # SwiftPM build output of the WatchCore package
 frontend/ios/App/WatchCore/.build/
 
-# Cloudflare fallback build (cloudflare/build.sh)
+# Cloudflare fallback build (cloudflare/build.sh) and local IPA/app bundles
+# Personal SideStore IPA lives at dist/ios-personal/ (see frontend/ios/PERSONAL_SIGNING.md); do not commit *.ipa
 /dist/
+*.ipa
+*.app/
 .wrangler/
 .taste-skill/

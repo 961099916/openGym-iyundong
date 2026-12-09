@@ -113,30 +113,41 @@
 }
 
 :root[data-theme="light"] {
-  --bg:        #f2f2f7;
-  --bg-el:     #f7f7fa;
-  --surface:   #ffffff;
-  --surface-2: #ececef;
-  --surface-3: #e3e3e8;
-  --surface-raised: #ffffff;
-  --raised-line: rgba(60,60,67,.10);
+  /* neo-Chinese glass: rice-paper base + jade accents (wiki/tech/neo-chinese-glass-ui.md) */
+  --paper:     #F5F0E8;
+  --paper-2:   #F7F3EC;
+  --celadon:   #DFECE3;
+  --jade:      #6BCB9E;
+  --tea:       #7E9A6B;
+  --dai:       #2F4F4F;
+  --ink:       #1C1914;
+  --gold:      #C9A96E;
+  --gold-soft: rgba(201,169,110,.35);
+  --glass:     rgba(245,240,232,.34);
+  --glass-strong: rgba(247,243,236,.55);
 
-  --label:     #000000;
-  /* .75, not the system's .60: at .60 the secondary text was 3.5:1 on a white card and 3.2:1 on
-     the grey page, under the 4.5:1 that 13-15px text needs. .75 is 5.2:1 and 4.9:1, still
-     plainly the second voice next to the black (design review 1.4.5). */
-  --label-2:   rgba(60,60,67,.75);
-  --label-3:   rgba(60,60,67,.30);
-  --label-4:   rgba(60,60,67,.16);
+  --bg:        #F5F0E8;
+  --bg-el:     #F7F3EC;
+  --surface:   #FAF7F1;
+  --surface-2: #EDE7DC;
+  --surface-3: #E4DDD1;
+  --surface-raised: #FAF7F1;
+  --raised-line: rgba(201,169,110,.28);
+
+  --label:     #1C1914;
+  /* Ink secondary on rice paper: ≥4.5:1 on --bg and --surface (design review 1.4.5). */
+  --label-2:   rgba(28,25,20,.72);
+  --label-3:   rgba(28,25,20,.34);
+  --label-4:   rgba(28,25,20,.18);
   --label-dim: var(--label-2);
 
-  --sep:       rgba(60,60,67,.29);
-  --sep-op:    rgba(60,60,67,.20);
+  --sep:       rgba(201,169,110,.32);
+  --sep-op:    rgba(201,169,110,.22);
 
-  --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500;
-  --yellow:#ffcc00; --teal:#30b0c7; --indigo:#5856d6; --pink:#ff2d55;
-  --purple:#af52de; --mint:#00c7be; --brown:#a2845e; --grey:#8e8e93;
-  --acc-2:#248a3d;
+  --blue:#007aff; --green:#6BCB9E; --red:#C23A2B; --orange:#ff9500;
+  --yellow:#D4A853; --teal:#2F4F4F; --indigo:#5856d6; --pink:#ff2d55;
+  --purple:#af52de; --mint:#6BCB9E; --brown:#a2845e; --grey:#6E6659;
+  --acc-2:#5AA882;
   --on-acc:#ffffff;
 }
 
@@ -147,8 +158,8 @@
    glyph on a green tile turns dark with it (--on-green, below). In the light theme the fill steps to
    #84cc16, the next shade of the same lime, which still reads on white, and text takes #4a7a0e
    (4.6:1 on the page, 5.2:1 on a card). */
-:root[data-accent="brand"] { --acc:#a3e635; --acc-2:#84cc16; --on-acc:#0c0e12; --knob-ring:rgba(0,0,0,.28); --green:#a3e635; --on-green:#0c0e12 }
-:root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
+:root[data-accent="brand"] { --acc:#6BCB9E; --acc-2:#5AA882; --on-acc:#1C1914; --knob-ring:rgba(28,25,20,.28); --green:#6BCB9E; --on-green:#1C1914 }
+:root[data-theme="light"][data-accent="brand"] { --acc:#6BCB9E; --acc-2:#5AA882; --green:#6BCB9E; --green-ink:#2F5F45; --win-ink:#2F5F45 }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
 :root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
@@ -161,8 +172,8 @@
 /* --acc-ink in the light theme, per preset: 4.5:1 or better on both --bg (#f2f2f7) and white. A
    colour of the user's own gets its --acc-ink inline from lib/accent.js (inkIn), to the same 4.5:1
    in both themes (redesign 1.4.5, P12). */
-:root[data-theme="light"][data-accent="brand"] { --acc-ink:#4a7a0e }
-:root[data-theme="light"][data-accent="lime"]  { --acc-ink:#1a7f37 }
+:root[data-theme="light"][data-accent="brand"] { --acc-ink:#2F5F45 }
+:root[data-theme="light"][data-accent="lime"]  { --acc-ink:#156b2e }
 :root[data-theme="light"][data-accent="sky"]   { --acc-ink:#0062cc }
 :root[data-theme="light"][data-accent="orange"]{ --acc-ink:#a85200 }
 :root[data-theme="light"][data-accent="violet"]{ --acc-ink:#8944ab }
@@ -178,7 +189,7 @@
    passes and matches the platform convention. */
 :root[data-theme="light"][data-accent="lime"],
 :root[data-theme="light"][data-accent="teal"]  { --on-acc:#000 }
-:root[data-theme="light"][data-accent="brand"] { --on-acc:#0c0e12 }
+:root[data-theme="light"][data-accent="brand"] { --on-acc:#1C1914 }
 :root[data-theme="light"][data-accent="sky"],
 :root[data-theme="light"][data-accent="violet"],
 :root[data-theme="light"][data-accent="pink"],
@@ -215,8 +226,8 @@ input,textarea,[contenteditable]{caret-color:var(--acc-ink)}
     --label-dim:var(--label-2);
     --sep:rgba(60,60,67,.6); --sep-op:rgba(60,60,67,.5);
   }
-  /* The brand's green keeps its own shades; its words go one step deeper (7:1 on white). */
-  :root[data-theme="light"][data-accent="brand"]{ --green-ink:#3f6212; --acc-ink:#3f6212; --win-ink:#3f6212 }
+  /* Brand jade ink steps deeper under Increase Contrast. */
+  :root[data-theme="light"][data-accent="brand"]{ --green-ink:#1F3F30; --acc-ink:#1F3F30; --win-ink:#1F3F30 }
 }
 
 /* ---------------------------------------------------------------- reset -- */
@@ -231,13 +242,26 @@ html{
 }
 body{
   background:var(--bg);color:var(--label);
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','PingFang SC','Hiragino Sans GB','Segoe UI',Roboto,system-ui,sans-serif;
   font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:var(--ls-body);
   min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;overflow-x:clip;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
   touch-action:manipulation;
   font-variant-numeric:tabular-nums;
 }
+/* Rice-paper wash behind glass cards (light theme only; dark keeps flat --bg). */
+:root[data-theme="light"] body{
+  background:
+    radial-gradient(1200px 700px at 12% 8%, rgba(107,203,158,.14), transparent 55%),
+    radial-gradient(900px 600px at 88% 18%, rgba(201,169,110,.10), transparent 50%),
+    linear-gradient(165deg, var(--paper) 0%, var(--celadon) 48%, var(--paper-2) 100%);
+  background-attachment:fixed;
+}
+.brand-title{
+  font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;
+  letter-spacing:.08em;
+}
+.brand-source{opacity:.85;font-size:var(--fs-caption)}
 /* Opened from the Home Screen on iOS 26 the page is laid out one status bar short of the screen it
    is drawn on (WebKit bug 301108: viewport-fit=cover with the black-translucent status bar puts the
    content under the bar but sizes the viewport as if it stopped there), so anything fixed to the
@@ -509,6 +533,20 @@ h4.sec{
   background:var(--surface);border-radius:var(--r-card);
   padding:16px;margin-bottom:12px;
 }
+/* Frosted glass cards on rice paper: readable fills, champagne hairline, soft blur. */
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .sect-b{
+  background:var(--glass-strong);background:rgba(247,243,236,.55);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid var(--gold-soft);
+  box-shadow:0 8px 32px rgba(28,25,20,.08);
+}
+:root[data-theme="light"] .sect-b{overflow:hidden}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root[data-theme="light"] .card,
+  :root[data-theme="light"] .sect-b{background:var(--surface)}
+}
 .card .big{font-size:1.875rem;font-weight:600;letter-spacing:-.026em;line-height:1.1}
 /* A whole card that opens something (check-in, the streak's calendar, the advent card) answers the
    press the way a button does. A scale, not a fill: the seasonal cards bring their own ground. */
@@ -695,7 +733,12 @@ h4.sec{
   -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);
   border-top:var(--hair) solid var(--sep-op);
 }
-:root[data-theme="light"] #tabbar{background:rgba(249,249,251,.94)}
+:root[data-theme="light"] #tabbar{
+  background:rgba(247,243,236,.72);
+  border-top-color:var(--gold-soft);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+}
 /* 11px: the minimum text size Apple's HIG gives for iOS (11 pt) */
 #tabbar button{
   flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
@@ -2729,10 +2772,10 @@ button.mchip{border:none;font:inherit;font-size:var(--fs-caption);cursor:pointer
   --blue-ink:var(--blue);
 }
 :root[data-theme="light"]{
-  --streak-ink:#e06a00; --win-ink:#1a7f37; --frost:#0a7fc4; --frost-soft:rgba(10,127,196,.12);
+  --streak-ink:#e06a00; --win-ink:#156b2e; --frost:#0a7fc4; --frost-soft:rgba(10,127,196,.12);
   --flame-soft:rgba(255,149,0,.12); --flame-glow:rgba(224,106,0,.22);
   --gold-ink:#8f5e00;
-  --green-ink:#1a7f37; --orange-ink:#a85200;
+  --green-ink:#156b2e; --orange-ink:#a85200;
   --red-ink:#d70015;
   --teal-ink:#0e7490;
   --blue-ink:#0058c4;

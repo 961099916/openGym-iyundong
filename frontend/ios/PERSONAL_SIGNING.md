@@ -1,8 +1,15 @@
 # Personal free Apple ID: run openGym on your iPhone
 
 This branch (`local/ios-personal-signing`) is for installing the iPhone app with a **free
-Personal Team**. Bundle ID is `com.zhangjiahao.opengym`. Do not merge these personal IDs into
-upstream without intent.
+Personal Team**, plus the local **i运动** branding. Bundle ID is `com.zhangjiahao.opengym`.
+Do not merge these personal IDs into upstream without intent.
+
+## Git remotes (private fork)
+
+- `origin` stays the public fork: `https://github.com/961099916/openGym.git` (do not push
+  personal Bundle ID / i运动 onto its `main`).
+- `personal` is the private working copy for this branch:
+  `https://github.com/961099916/openGym-iyundong.git`.
 
 ## What was changed
 
@@ -50,3 +57,22 @@ Without those entitlements / targets:
 
 If Signing shows an error about a capability you did not add, confirm `App/App.entitlements` is
 still an empty dict and that you did not run the `ios/ci/add-*.rb` scripts.
+
+## SideStore IPA (less weekly cable)
+
+An unsigned device IPA for SideStore re-signing is built locally to:
+
+`dist/ios-personal/openGym-personal-unsigned.ipa`
+
+That path (and `dist/`, `*.ipa`) is **gitignored** — keep the IPA on disk only; never commit
+it. Optional local notes may also live under `dist/ios-personal/` beside the IPA.
+
+SideStore still refreshes on the free **~7 day** cycle and uses **one** of the ~3 free app
+slots. First SideStore install needs a computer; later refreshes are mostly on-phone.
+
+## Local Podfile notes for this machine
+
+CocoaPods CDN (jsDelivr) was unreliable here, so the working tree may pin
+`KeychainSwift` from `frontend/ios/App/Vendor/KeychainSwift` and omit
+`CapacitorMlkitBarcodeScanning` (GoogleMLKit). Camera QR still uses the web jsqr path.
+Do not merge those Podfile shortcuts upstream unless you mean to.
