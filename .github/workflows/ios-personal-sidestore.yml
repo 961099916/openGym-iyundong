@@ -1,0 +1,67 @@
+# Unsigned Capacitor iOS IPA for SideStore / AltStore re-signing (private personal fork).
+# Does NOT use the owner's Apple ID or a free Personal Team on the runner — signing is
+# disabled (CODE_SIGNING_ALLOWED=NO). SideStore re-signs on the device. See
+# frontend/ios/PERSONAL_SIGNING.md and frontend/ios/SIDESTORE.md.
+name: iOS personal SideStore IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [local/ios-personal-signing]
+    paths:
+      - 'frontend/**'
+      - 'scripts/ios/package-personal-unsigned-ipa.sh'
+      - '.github/workflows/ios-personal-sidestore.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-personal-sidestore-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unsigned-ipa:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # Match .github/workflows/ios.yml on this tree; CLAUDE.md still documents Node 22 for local.
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend deps
+        run: npm ci
+        working-directory: frontend
+
+      - name: Build unsigned SideStore IPA
+        run: |
+          chmod +x scripts/ios/package-personal-unsigned-ipa.sh
+          scripts/ios/package-personal-unsigned-ipa.sh
+        env:
+          # Explicit: never inject a team or identity into xcodebuild.
+          DEVELOPMENT_TEAM: ''
+          CODE_SIGN_IDENTITY: ''
+
+      - name: Summarize
+        run: |
+          {
+            echo "### Unsigned SideStore IPA"
+            echo
+            echo "- Artifact: \`openGym-personal-sidestore-ipa\` → \`openGym-personal-unsigned.ipa\`"
+            echo "- Bundle ID: \`com.zhangjiahao.opengym\`"
+            echo "- Signing: none on CI (\`CODE_SIGNING_ALLOWED=NO\`); SideStore re-signs with your free Apple ID"
+            echo "- Import: download the artifact → SideStore → My Apps → + (see \`frontend/ios/SIDESTORE.md\`)"
+            ls -la dist/ios-personal/openGym-personal-unsigned.ipa
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: openGym-personal-sidestore-ipa
+          path: dist/ios-personal/openGym-personal-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

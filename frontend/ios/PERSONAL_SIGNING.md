@@ -60,19 +60,32 @@ still an empty dict and that you did not run the `ios/ci/add-*.rb` scripts.
 
 ## SideStore IPA (less weekly cable)
 
-An unsigned device IPA for SideStore re-signing is built locally to:
+Prefer CI: on the private repo `961099916/openGym-iyundong`, run Actions workflow
+**iOS personal SideStore IPA** (`.github/workflows/ios-personal-sidestore.yml`) via
+**workflow_dispatch**, or push to `local/ios-personal-signing`. Download artifact
+`openGym-personal-sidestore-ipa` → `openGym-personal-unsigned.ipa` → import into
+SideStore (My Apps → +). Full install / refresh steps:
+[SIDESTORE.md](./SIDESTORE.md).
+
+The runner builds with **`CODE_SIGNING_ALLOWED=NO`**. It does **not** use your Apple ID
+or fake a free Personal Team. SideStore re-signs on the phone. Free profiles still last
+about **~7 days**; SideStore uses **one** of the ~3 free app slots; first SideStore
+install needs a **computer**.
+
+Local build (same script CI runs):
+
+```bash
+cd frontend && npm ci
+cd .. && scripts/ios/package-personal-unsigned-ipa.sh
+```
+
+Output (gitignored — never commit the ~200MB IPA):
 
 `dist/ios-personal/openGym-personal-unsigned.ipa`
 
-That path (and `dist/`, `*.ipa`) is **gitignored** — keep the IPA on disk only; never commit
-it. Optional local notes may also live under `dist/ios-personal/` beside the IPA.
-
-SideStore still refreshes on the free **~7 day** cycle and uses **one** of the ~3 free app
-slots. First SideStore install needs a computer; later refreshes are mostly on-phone.
-
 ## Local Podfile notes for this machine
 
-CocoaPods CDN (jsDelivr) was unreliable here, so the working tree may pin
-`KeychainSwift` from `frontend/ios/App/Vendor/KeychainSwift` and omit
-`CapacitorMlkitBarcodeScanning` (GoogleMLKit). Camera QR still uses the web jsqr path.
-Do not merge those Podfile shortcuts upstream unless you mean to.
+CocoaPods CDN (jsDelivr) was unreliable here, so the packaging script pins
+`KeychainSwift` from `frontend/ios/App/Vendor/KeychainSwift` and omits
+`CapacitorMlkitBarcodeScanning` (GoogleMLKit) after `cap sync`. Camera QR still uses
+the web jsqr path. Do not merge those Podfile shortcuts upstream unless you mean to.

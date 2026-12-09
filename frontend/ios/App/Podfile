@@ -12,7 +12,9 @@ def capacitor_pods
   pod 'Capacitor', :path => '../../node_modules/@capacitor/ios'
   pod 'CapacitorCordova', :path => '../../node_modules/@capacitor/ios'
   pod 'AparajitaCapacitorSecureStorage', :path => '../../node_modules/@aparajita/capacitor-secure-storage'
-  pod 'CapacitorMlkitBarcodeScanning', :path => '../../node_modules/@capacitor-mlkit/barcode-scanning'
+  # Personal Team / SideStore path: omit CapacitorMlkitBarcodeScanning (GoogleMLKit CDN).
+  # Camera QR still uses the web jsqr path. cap sync may re-add the line; the packaging
+  # script strips it again (scripts/ios/package-personal-unsigned-ipa.sh).
   pod 'CapacitorApp', :path => '../../node_modules/@capacitor/app'
   pod 'CapacitorFilesystem', :path => '../../node_modules/@capacitor/filesystem'
   pod 'CapacitorLocalNotifications', :path => '../../node_modules/@capacitor/local-notifications'
@@ -22,7 +24,8 @@ end
 
 target 'App' do
   capacitor_pods
-  # Add your Pods here
+  # Pin KeychainSwift locally so CocoaPods does not need the flaky CDN.
+  pod 'KeychainSwift', :path => 'Vendor/KeychainSwift'
 end
 
 post_install do |installer|
